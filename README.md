@@ -1,3 +1,5 @@
+<img src="assets/icon-source.png" width="96" alt="">
+
 # BTC Rex
 
 A small desktop app for Bitcoin, kept by a toy T. rex. Two pages:
@@ -9,7 +11,7 @@ The window can stay on top of other windows and switch pages by itself.
 
 **On macOS it lives in the notch.** The price sits to the left of the notch and the 24 h change to the right. Rest the cursor there and the whole app drops down; move away and it folds back up. On a screen without a notch (an external display, an older Mac) it draws one. A little green toy dinosaur with an orange pill lives in it, and in a lane under the notch when the panel is open. When the price ticks up it hops and breathes fire; when it ticks down it drops the pill. There is no Dock icon: use **QUIT** in the open panel to close it. On Windows and Linux it is an ordinary window.
 
-![Market page](docs/market.png)
+![BTC Rex open under the MacBook notch: the on-chain page, then the market page, with the dinosaur walking above](docs/demo.gif)
 
 It needs no account and no API key, and it keeps nothing about you. The only thing it stores is your window settings, on your own machine.
 
@@ -28,7 +30,8 @@ Download the installer for your system from [Releases](../../releases):
 
 The builds are not code-signed, so the first launch shows a warning:
 
-- **macOS**: "BTC Rex can't be opened because Apple cannot check it…". Right-click the app, choose **Open**, then **Open** again. If macOS says the app is damaged, run `xattr -dr com.apple.quarantine "/Applications/BTC Rex.app"`.
+- **macOS**: "Apple could not verify "BTC Rex.app" is free of malware…". Click **Done** (not *Move to Trash*). Open **System Settings → Privacy & Security**, scroll down to *Security*, and next to *"BTC Rex" was blocked…* click **Open Anyway**, then confirm with your password or Touch ID. You only do this once.
+  Or, in Terminal: `xattr -dr com.apple.quarantine "/Applications/BTC Rex.app"`, then open it as usual.
 - **Windows**: SmartScreen says "Windows protected your PC". Click **More info**, then **Run anyway**.
 
 ## Use
