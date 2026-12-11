@@ -1,0 +1,15 @@
+{
+  "name": "btc-rex",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A small desktop window for Bitcoin: on-chain status and a market watch across Binance, Coinbase and Bitfinex.",
+  "license": "MIT",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

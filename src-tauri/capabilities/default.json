@@ -1,0 +1,21 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "The main window may keep itself on top and call only these public, read-only APIs.",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-set-always-on-top",
+    {
+      "identifier": "http:default",
+      "allow": [
+        { "url": "https://api.binance.com/api/v3/*" },
+        { "url": "https://api.exchange.coinbase.com/products/*" },
+        { "url": "https://api-pub.bitfinex.com/v2/*" },
+        { "url": "https://mempool.space/api/*" },
+        { "url": "https://api.alternative.me/fng/*" },
+        { "url": "https://query1.finance.yahoo.com/v8/finance/chart/*" }
+      ]
+    }
+  ]
+}

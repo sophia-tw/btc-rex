@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BTC Rex</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/notch.css">
+</head>
+<body>
+  <!-- notch mode (macOS): the app hangs from the notch; see js/notch.js -->
+  <div id="notch-win">
+    <div id="notch" hidden>
+      <div class="n-bar">
+        <span class="n-wing n-left mono-num" id="n-price">₿ —</span>
+        <span class="n-mid"><span class="n-face rexbox" id="n-face"></span></span>
+        <span class="n-wing n-right mono-num" id="n-chg">—</span>
+      </div>
+      <div class="n-lane rexbox" id="n-lane"></div>
+      <div class="n-body" id="n-body"></div>
+    </div>
+  </div>
+
+  <div id="stage">
+
+    <!-- ============ BITCOIN ============ -->
+    <section class="page active" data-page="0">
+      <div class="page-title">⚡ ON-CHAIN STATUS ⚡</div>
+      <div class="offline-badge" id="mc-offline"></div>
+      <div class="grid-mine" id="mine-grid">
+        <div class="cell value-box span3 price-hero">
+          <div class="k">BTC / USD</div>
+          <div class="v mono-num" id="mc-price">—</div>
+          <div class="sub" id="mc-price-src">—</div>
+        </div>
+        <div class="cell value-box span2" id="cell-bh">
+          <div class="k">Block Height</div>
+          <div class="v mono-num" id="mc-bh">—</div>
+          <div class="sub" id="mc-bh-sub">connecting to mempool.space…</div>
+        </div>
+        <div class="cell value-box">
+          <div class="k">Hashrate</div>
+          <div class="v mono-num" id="mc-hash">—</div>
+        </div>
+        <div class="cell value-box span2">
+          <div class="k">Difficulty</div>
+          <div class="v mono-num" id="mc-diff">—</div>
+          <div class="sub" id="mc-diff-sub">—</div>
+        </div>
+        <div class="cell value-box">
+          <div class="k">Fees L/M/H</div>
+          <div class="v mono-num" id="mc-fee">—</div>
+          <div class="sub">sat/vB</div>
+        </div>
+        <div class="cell value-box span3 lastblock">
+          <div class="k">Latest Block</div>
+          <div class="v" id="mc-lastblock">—</div>
+          <div class="sub" id="mc-lastblock-sub">—</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MARKET ============ -->
+    <section class="page" data-page="1">
+      <div class="page-title">⚡ MARKET WATCH ⚡</div>
+      <div class="mk-wrap">
+        <div class="mk-tickers">
+          <div class="cell value-box mk-ex" id="mk-binance">
+            <div class="k"><span class="sw" style="background:#E07800"></span>BINANCE</div>
+            <div class="px mono-num">—</div>
+            <div class="row"><span class="chg">—</span><span class="vol"></span></div>
+          </div>
+          <div class="cell value-box mk-ex" id="mk-coinbase">
+            <div class="k"><span class="sw" style="background:#3D8EEB"></span>COINBASE</div>
+            <div class="px mono-num">—</div>
+            <div class="row"><span class="chg">—</span><span class="vol"></span></div>
+          </div>
+          <div class="cell value-box mk-ex" id="mk-bitfinex">
+            <div class="k"><span class="sw" style="background:#1FB57A"></span>BITFINEX</div>
+            <div class="px mono-num">—</div>
+            <div class="row"><span class="chg">—</span><span class="vol"></span></div>
+          </div>
+        </div>
+
+        <div class="value-box mk-chart-box">
+          <div class="btn-row" id="mk-exsel">
+            <button data-ex="binance"><span class="sw" style="background:#E07800"></span>BINANCE</button><button data-ex="coinbase"><span class="sw" style="background:#3D8EEB"></span>COINBASE</button><button data-ex="bitfinex"><span class="sw" style="background:#1FB57A"></span>BITFINEX</button>
+          </div>
+          <div class="btn-row" id="mk-ranges">
+            <button data-range="24h">24H</button><button data-range="7d">7D</button><button data-range="30d">30D</button><button data-range="1y">1Y</button>
+          </div>
+          <canvas id="mk-chart"></canvas>
+        </div>
+
+        <div class="mk-bottom">
+          <div class="cell value-box" id="mk-vix">
+            <div class="k">VIX <span class="note">~15M DELAY</span></div>
+            <div class="mk-line"><span class="v mono-num" id="mk-vix-v">—</span><span class="chg" id="mk-vix-chg">—</span></div>
+            <canvas class="mk-spark" id="mk-vix-spark"></canvas>
+          </div>
+          <div class="cell value-box" id="mk-fng">
+            <div class="k">FEAR &amp; GREED</div>
+            <div class="mk-line"><span class="v mono-num" id="mk-fng-v">—</span><span class="lbl" id="mk-fng-label">—</span></div>
+            <div class="gauge"><span class="needle" id="mk-fng-needle"></span></div>
+          </div>
+          <div class="cell value-box" id="mk-range">
+            <div class="k">24H RANGE <span class="note" id="mk-range-ex"></span></div>
+            <div class="range-ends mk-line"><span><span class="lh">L</span><span id="mk-range-lo">—</span></span><span><span class="lh">H</span><span id="mk-range-hi">—</span></span></div>
+            <div class="gauge"><span class="needle" id="mk-range-needle"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ toolbar ============ -->
+    <div class="toolbar">
+      <button data-goto="0">ON-CHAIN</button>
+      <button data-goto="1">MARKET</button>
+      <span class="spacer"></span>
+      <span class="status" id="tb-status"></span>
+      <button id="tb-auto" title="Switch pages every 20 seconds">AUTO</button>
+      <button id="tb-pin" title="Keep this window on top">PIN</button>
+      <button id="tb-quit" title="Quit BTC Rex">QUIT</button>
+      <span class="conn-dot" id="conn-dot" title="data connection"></span>
+    </div>
+  </div>
+
+  <script src="js/fit.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/market.js"></script>
+  <script src="js/bitcoin.js"></script>
+  <script src="js/notch.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

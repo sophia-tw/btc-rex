@@ -1,0 +1,193 @@
+/* ============================================================
+   Notch mode (macOS). The window is transparent; only #notch is drawn.
+   Sizes come from notch.js: --nw/--nh notch, --wing side wings,
+   --pw/--ph the open panel (= the window).
+   ============================================================ */
+#notch[hidden] { display: none; }
+
+html:has(body.notch), body.notch { background: transparent; }
+body.notch { display: block; }
+
+#notch-win {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--pw, 680px);
+  height: var(--ph, 470px);
+  pointer-events: none;
+}
+
+#notch {
+  --r: 12px;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(var(--nw) + 2 * var(--wing));
+  height: var(--nh);
+  background: #000;
+  border-radius: 0 0 var(--r) var(--r);
+  pointer-events: auto;
+  transition: width .34s cubic-bezier(.3, 1.3, .5, 1), height .34s cubic-bezier(.3, 1.2, .5, 1), border-radius .34s;
+}
+/* concave shoulders where the shape meets the top edge, like the real notch */
+#notch::before, #notch::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 8px;
+  height: 8px;
+}
+#notch::before { left: -8px;  background: radial-gradient(circle at 0 100%, transparent 7.5px, #000 8px); }
+#notch::after  { right: -8px; background: radial-gradient(circle at 100% 100%, transparent 7.5px, #000 8px); }
+
+#notch.open {
+  --r: 22px;
+  width: var(--pw);
+  height: var(--ph);
+}
+
+.n-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: var(--nh);
+}
+.n-wing {
+  width: var(--wing);
+  font: 600 12.5px/1 var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  color: #EAEAEA;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.n-left  { text-align: left;  padding-left: 12px; }
+.n-right { text-align: right; padding-right: 12px; }
+.n-right.up   { color: var(--up); }
+.n-right.down { color: var(--down); }
+
+.n-mid { width: var(--nw); height: 100%; display: flex; align-items: center; justify-content: center; }
+
+.n-body {
+  position: absolute;
+  left: 0; right: 0;
+  top: calc(var(--nh) + var(--lane, 26px));
+  bottom: 0;
+  padding: 4px 14px 14px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .12s;
+}
+#notch.open .n-body { opacity: 1; pointer-events: auto; transition: opacity .2s .14s; }
+body.notch #stage { transform-origin: top center; }
+
+/* ---------- the dinosaur: in a drawn notch, and in the lane when open ---------- */
+.n-face { display: none; position: relative; width: 100%; height: 100%; }
+#notch.fake .n-face { display: block; }
+#notch.fake.open .n-face { visibility: hidden; }      /* the lane has it while open */
+.n-lane {
+  position: absolute;
+  left: 14px; right: 14px;
+  top: var(--nh);
+  height: var(--lane, 26px);
+  opacity: 0;
+  transition: opacity .12s;
+}
+#notch.open .n-lane { opacity: 1; transition: opacity .2s .14s; }
+.n-lane .rex { animation-name: rexWalkWide; animation-duration: 34s; }
+@keyframes rexWalkWide {
+  0%     { transform: translateX(-280px) scaleX(1); }
+  48%    { transform: translateX(280px)  scaleX(1); }
+  50%    { transform: translateX(280px)  scaleX(-1); }
+  98%    { transform: translateX(-280px) scaleX(-1); }
+  100%   { transform: translateX(-280px) scaleX(1); }
+}
+.rex {
+  position: absolute;
+  left: 50%;
+  bottom: 1px;
+  width: 45px;
+  margin-left: -22px;
+  animation: rexWalk 14s linear infinite;
+}
+.rex svg { display: block; overflow: visible; }
+@keyframes rexWalk {                  /* to and fro, turning at each end */
+  0%     { transform: translateX(-34px) scaleX(1); }
+  48%    { transform: translateX(34px)  scaleX(1); }
+  50%    { transform: translateX(34px)  scaleX(-1); }
+  98%    { transform: translateX(-34px) scaleX(-1); }
+  100%   { transform: translateX(-34px) scaleX(1); }
+}
+.rex .legs.b { visibility: hidden; }
+.rex .hand { animation: handBob .5s steps(1) infinite; }     /* in step with the legs */
+@keyframes handBob { 0% { transform: none; } 50% { transform: translateY(-1px); } }
+.rex .legs { animation: rexStep .5s steps(1) infinite; }
+.rex .legs.b { animation-delay: -.25s; }
+@keyframes rexStep { 0% { visibility: visible; } 50% { visibility: hidden; } }
+.rex .fire { display: none; transform-origin: 18px 4.5px; }
+.rexbox.happy .rex { z-index: 1; }
+.rex .zz {
+  position: absolute; left: 34px; top: -2px;
+  display: none;
+  font: 600 9px/1 var(--font-ui);
+  color: #EDEDED; font-style: normal;
+  animation: rexZz 2s ease-in-out infinite;
+}
+@keyframes rexZz { 0% { opacity: .4; transform: translate(0, 3px); } 50% { opacity: 1; } 100% { opacity: .4; transform: translate(3px, -1px); } }
+
+.rexbox.blink .eye { fill: #5ECF5A; }
+/* any mood: stop walking. price up: hop twice and breathe fire */
+.rexbox.happy .rex, .rexbox.sad .rex, .rexbox.sleepy .rex { animation-play-state: paused; }
+.rexbox.happy .legs, .rexbox.sad .legs, .rexbox.sleepy .legs,
+.rexbox.happy .hand, .rexbox.sad .hand, .rexbox.sleepy .hand { animation: none; }
+.rexbox.happy .rex svg { animation: rexHop .45s ease-in-out 2; }
+.rexbox.happy .fire { display: inline; animation: rexFire .18s steps(2) infinite; }
+@keyframes rexHop { 0%, 100% { transform: none; } 45% { transform: translateY(-5px); } }
+@keyframes rexFire { 0% { transform: scaleX(1); opacity: 1; } 50% { transform: scaleX(.8); opacity: .85; } }
+/* price down: the pill drops, bounces once and lies on the ground; shiver */
+.rex .pill { transform-box: fill-box; transform-origin: 50% 50%; }
+.rexbox.sad .pill { animation: pillDrop .7s cubic-bezier(.4, 0, .9, .6) forwards; }
+@keyframes pillDrop {
+  0%   { transform: none; }
+  55%  { transform: translate(1.5px, 4.2px) rotate(45deg); }
+  70%  { transform: translate(1.8px, 3.2px) rotate(42deg); }
+  85%, 100% { transform: translate(2px, 4.2px) rotate(45deg); }
+}
+.rexbox.sad .rex svg { animation: rexShiver .12s linear 8; }
+@keyframes rexShiver { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(1px); } }
+/* no data: eyes shut, z z z */
+.rexbox.sleepy .eye { fill: #5ECF5A; }
+.rexbox.sleepy .zz { display: block; }
+
+
+/* toolbar: QUIT exists only in notch mode */
+#tb-quit { display: none; }
+body.notch #tb-quit { display: inline-block; }
+
+/* ---------- browser preview: a pretend desktop and menu bar ---------- */
+html:has(body.notch-preview), body.notch-preview {
+  background: linear-gradient(160deg, #3b5b8c, #7b6ca8 55%, #c48a7a);
+  min-height: 100vh;
+}
+body.notch-preview::before {
+  content: "  File   Edit   View   Window   Help";
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 24px;
+  line-height: 24px;
+  padding-left: 14px;
+  font: 13px -apple-system, "Helvetica Neue", sans-serif;
+  color: #111;
+  background: rgba(240, 240, 245, .72);
+  white-space: pre;
+}
+@media (prefers-reduced-motion: reduce) {
+  #notch, .n-body, .n-lane { transition: none; }
+  .rex, .rex .legs, .rex .hand, .rex svg, .rex .fire, .rex .zz { animation: none !important; }
+  .rexbox.sad .pill { animation-duration: .01s !important; }   /* still ends on the ground */
+}
