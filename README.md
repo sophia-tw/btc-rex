@@ -31,7 +31,7 @@ Download the installer for your system from [Releases](../../releases):
 The builds are not code-signed, so the first launch shows a warning:
 
 - **macOS**: "Apple could not verify "BTC Rex.app" is free of malware…". Click **Done** (not *Move to Trash*). Open **System Settings → Privacy & Security**, scroll down to *Security*, and next to *"BTC Rex" was blocked…* click **Open Anyway**, then confirm with your password or Touch ID. You only do this once.
-  Or, in Terminal: `xattr -dr com.apple.quarantine "/Applications/BTC Rex.app"`, then open it as usual.
+  If macOS says the app *is damaged* (builds before 0.1.2), or to skip all this, run in Terminal: `xattr -cr "/Applications/BTC Rex.app"`, then open it as usual.
 - **Windows**: SmartScreen says "Windows protected your PC". Click **More info**, then **Run anyway**.
 
 ## Use

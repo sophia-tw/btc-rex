@@ -1,6 +1,6 @@
 {
   "name": "btc-rex",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "private": true,
   "description": "A small desktop window for Bitcoin: on-chain status and a market watch across Binance, Coinbase and Bitfinex.",
   "license": "MIT",

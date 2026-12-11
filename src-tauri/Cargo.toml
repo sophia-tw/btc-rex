@@ -1,6 +1,6 @@
 [package]
 name = "btc-rex"
-version = "0.1.0"
+version = "0.1.2"
 description = "A small desktop window for Bitcoin"
 license = "MIT"
 edition = "2021"
